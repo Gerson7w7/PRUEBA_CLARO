@@ -17,13 +17,15 @@ Implementacion para entrevista tecnica con un backend REST (Spring Boot) y un fr
 
 ## Diagrama ER y base de datos
 
-- Diagrama ER: `docs/database/er-diagram.md`
+- Diagrama ER: Imagen adjunta.
 - Script SQL: `docs/database/schema.sql`
 - Datos de ejemplo: `docs/database/schema-seed.sql`
 
 La aplicacion usa H2 persistente en archivo local (`./data/projectdb`) para facilitar pruebas rapidas en local. Con Docker Compose se conecta a Oracle.
 
-## Ejecutar backend
+## Backend
+
+Backend construido con Spring Boot 3 (Java) y Spring Data JPA. Expone endpoints REST para proyectos, tareas, recursos y reportes; usa H2 en local y Oracle cuando se levanta con Docker Compose.
 
 ```bash
 mvn -pl service-a spring-boot:run
@@ -33,7 +35,9 @@ API base: `http://localhost:8080`
 
 Consola H2: `http://localhost:8080/h2-console`
 
-## Ejecutar frontend
+## Frontend
+
+Frontend construido con React y Vite. Consume la API REST del backend para crear/editar tareas y consultar recursos por proyecto.
 
 ```bash
 cd frontend
@@ -62,19 +66,9 @@ Notas:
 
 ## Cargar esquema y datos en Oracle
 
-1. Con el stack arriba (`docker compose up --build`), entra al contenedor:
+1. Con el stack arriba (`docker compose up --build`), entramos a la db con DBeaver.
 
-```bash
-docker exec -it oracle-db bash
-```
-
-2. Conectate con SQL*Plus:
-
-```bash
-sqlplus app/app@//localhost:1521/FREEPDB1
-```
-
-3. Ejecuta el esquema y luego los datos de ejemplo (puedes copiar/pegar los archivos `docs/database/schema.sql` y `docs/database/schema-seed.sql` en tu cliente SQL, o ejecutarlos desde tu IDE conectado a Oracle).
+2. Ejecuta el esquema y luego los datos de ejemplo.
 
 ## Endpoints REST
 
@@ -179,12 +173,3 @@ sqlplus app/app@//localhost:1521/FREEPDB1
 
 - `GET /api/reports/projects/{projectId}/total-time`
 	- Retorna el total de tiempo invertido en un proyecto (sumando sus tareas).
-
-## Kubernetes
-
-Se mantiene el despliegue de un solo servicio:
-
-```bash
-kubectl apply -f k8s/namespace.yaml
-kubectl apply -f k8s/service-a.yaml
-```
